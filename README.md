@@ -40,8 +40,16 @@ jwt.expiration=86400000
 Or run both in containers — nginx proxies `/api` and `/ws` to the API:
 
 ```bash
-docker compose -f infra/docker-compose.yml up --build   # API :8001 · UI :80
+docker compose -f infra/docker-compose.yml -f infra/docker-compose.demo.yml up -d --build
 ```
+
+That demo stack adds MySQL, exposes the UI at `:4200` and seeds three accounts (`infra/seed/demo-data.sql`), password `Demo@123`:
+
+| Email | Role | Lands on |
+| :--- | :--- | :--- |
+| `admin@smartuni.edu.vn` | ADMIN | `/dashboard` |
+| `lecturer@smartuni.edu.vn` | LECTURER | `/home/schedule` |
+| `student@smartuni.edu.vn` | STUDENT | `/home/schedule` |
 
 ## Three roles
 

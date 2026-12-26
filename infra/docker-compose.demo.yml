@@ -1,0 +1,42 @@
+# Local demo stack: MySQL + API + web. Not needed in production.
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: smartuni
+      MYSQL_DATABASE: smartuni
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-psmartuni"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=8001
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/smartuni?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=smartuni
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.MySQL8Dialect
+      - JWT_SECRET=demo-secret-change-me-at-least-32-characters
+      - JWT_EXPIRATION=86400000
+      - SPRING_MAIL_HOST=localhost
+      - SPRING_MAIL_PORT=2525
+      - SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=false
+      - SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=false
+      # fake Google credentials so oauth2Login() can build its filter chain;
+      # email + password login below does not use them
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID=demo-client-id
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET=demo-client-secret
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    ports:
+      - "4200:80"
