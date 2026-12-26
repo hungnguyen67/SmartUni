@@ -19,8 +19,8 @@
 mysql -u root -p -e "CREATE DATABASE smartuni CHARACTER SET utf8mb4"
 # create backend/src/main/resources/application.properties (template below)
 
-cd backend  && mvn spring-boot:run        # API  http://localhost:8001
-cd frontend && npm install && npm start   # UI   http://localhost:4200
+cd apps/api && mvn spring-boot:run        # API  http://localhost:8001
+cd apps/web && npm install && npm start   # UI   http://localhost:4200
 ```
 
 ```properties
@@ -34,6 +34,14 @@ jwt.expiration=86400000
 ```
 
 > `application.properties` and `data.sql` are gitignored, so a fresh clone ships with neither config nor seed data — see [First account](#first-account).
+>
+> Put the properties file at `apps/api/src/main/resources/application.properties`, next to the code it configures.
+
+Or run both in containers — nginx proxies `/api` and `/ws` to the API:
+
+```bash
+docker compose -f infra/docker-compose.yml up --build   # API :8001 · UI :80
+```
 
 ## Three roles
 
@@ -54,6 +62,7 @@ jwt.expiration=86400000
 **Backend** Java 17 · Spring Boot 2.7.14 · Spring Security (JWT, Google OAuth2) · Spring Data JPA · MySQL 8
 **Frontend** Angular 15.2 · Tailwind CSS 3.3 · RxJS · STOMP + SockJS
 **Packaging** Docker multi-stage: Maven → JRE alpine, Node → nginx
+**Layout** monorepo — `apps/api`, `apps/web`, `infra/` → [project structure](docs/project-structure.md)
 
 ## Troubleshooting
 
@@ -63,8 +72,8 @@ jwt.expiration=86400000
 
 ## Known limitations
 
-- **The Docker image does not work as a product:** nginx has no `/api` proxy and CORS only allows `localhost:4200`; it needs `location /api` plus a real domain.
-- Several frontend services hardcode `http://localhost:8001`, and the OAuth2 redirects hardcode `localhost:4200` → cannot be deployed to another domain without edits.
+- **Docker needs work before it is a product:** `infra/nginx` now proxies `/api` and `/ws`, but the compose file still has no MySQL service and no domain/TLS, and the `prod` profile expects config that is not in the image.
+- Several frontend services still hardcode `http://localhost:8001`, and the OAuth2 redirects hardcode `localhost:4200` → behind the nginx proxy those should become `/api` and a real host.
 - No automated tests or CI; four admin routes (`knowledge-blocks`, `grades`, `reports`, `notifications`) are placeholders.
 
 ## First account
