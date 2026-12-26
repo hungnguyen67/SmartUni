@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 import { FlashMessageService } from '../../components/flash-message/flash-message.component';
 
 @Component({

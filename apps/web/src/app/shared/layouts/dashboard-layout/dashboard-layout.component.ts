@@ -2,7 +2,7 @@ import { Component, HostListener, OnInit, ChangeDetectorRef } from '@angular/cor
 import { Router, NavigationEnd, ActivatedRoute, RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter, map } from 'rxjs/operators';
-import { AuthService } from '../../../auth.service';
+import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-dashboard-layout',

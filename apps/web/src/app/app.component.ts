@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { WebSocketService } from './services/websocket.service';
+import { WebSocketService } from './core/services/websocket.service';
 
 @Component({
   selector: 'app-root',
