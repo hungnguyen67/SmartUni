@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="SmartUni — Hệ thống quản lý đại học" width="100%">
+  <img src="docs/banner.svg" alt="SmartUni — University Management System" width="100%">
 </div>
 
-<h3 align="center">Đào tạo · Lớp học phần · Lịch thi · Điểm danh · Bảng điểm</h3>
+<h3 align="center">Programs · Course Sections · Schedules · Exams · Grades</h3>
 
 <p align="center">
   <img alt="Java 17" src="https://img.shields.io/badge/Java-17-orange">
@@ -12,12 +12,12 @@
   <img alt="Docker" src="https://img.shields.io/badge/Docker-compose-2496ED">
 </p>
 
-## Chạy nhanh
+## Quick start
 
 ```bash
-# Cần: JDK 17 · Node 18.x · MySQL 8
+# Requires: JDK 17 · Node 18.x · MySQL 8
 mysql -u root -p -e "CREATE DATABASE smartuni CHARACTER SET utf8mb4"
-# tạo backend/src/main/resources/application.properties (mẫu ngay bên dưới)
+# create backend/src/main/resources/application.properties (template below)
 
 cd backend  && mvn spring-boot:run        # API  http://localhost:8001
 cd frontend && npm install && npm start   # UI   http://localhost:4200
@@ -29,56 +29,56 @@ spring.datasource.url=jdbc:mysql://localhost:3306/smartuni
 spring.datasource.username=root
 spring.datasource.password=your_password
 spring.jpa.hibernate.ddl-auto=update
-jwt.secret=chuoi-bi-mat-toi-thieu-32-ky-tu
+jwt.secret=a-secret-at-least-32-characters-long
 jwt.expiration=86400000
 ```
 
-> `application.properties` và `data.sql` bị `.gitignore`, nên bản clone sạch không có cấu hình lẫn dữ liệu mẫu — xem [Tài khoản đầu tiên](#tài-khoản-đầu-tiên).
+> `application.properties` and `data.sql` are gitignored, so a fresh clone ships with neither config nor seed data — see [First account](#first-account).
 
-## Ba vai trò
+## Three roles
 
-| Vai trò | Màn hình | Làm được gì |
+| Role | Screen | Can do |
 | :--- | :--- | :--- |
-| `ADMIN` | `/dashboard` | Người dùng, khoa, ngành, chương trình đào tạo, môn học, học kỳ, lớp hành chính, giảng viên, sinh viên, lớp học phần, thời khóa biểu, lịch thi |
-| `LECTURER` | `/home` | Điểm danh từng buổi, nhập CC/GK/CK, khóa bảng điểm, xem lớp và ca thi được phân công |
-| `STUDENT` | `/home` | Đăng ký/hủy môn, thời khóa biểu, chương trình đào tạo, bảng điểm, lịch thi |
+| `ADMIN` | `/dashboard` | Users, faculties, programs, training programs, subjects, semesters, administrative classes, lecturers, students, course sections, schedules, exams |
+| `LECTURER` | `/home` | Take attendance per session, enter coursework/midterm/final scores, lock grade sheets, view assigned classes and exam slots |
+| `STUDENT` | `/home` | Register or drop courses, timetable, curriculum, transcript, exam schedule |
 
-## Điểm nhấn
+## Highlights
 
-- **Không khóa được điểm khi thiếu đầu điểm** — ràng buộc nằm ở backend, không chỉ ẩn nút trên UI.
-- **Sĩ số lớp realtime** — sinh viên đăng ký/hủy, danh sách của giảng viên tự cập nhật qua WebSocket `/topic/enrollment-updates`.
-- **Không còn `alert()`** — toàn bộ thông báo đi qua toast `FlashMessage`, tiếng Việt, không chặn thao tác.
+- **Grades can't be locked while a component is missing** — enforced in the backend, not just by hiding the button.
+- **Live enrollment counts** — when a student registers or drops a course, the lecturer's roster updates over WebSocket `/topic/enrollment-updates`.
+- **No `alert()` anywhere** — every message goes through the `FlashMessage` toast system.
 
-## Công nghệ
+## Stack
 
 **Backend** Java 17 · Spring Boot 2.7.14 · Spring Security (JWT, Google OAuth2) · Spring Data JPA · MySQL 8
 **Frontend** Angular 15.2 · Tailwind CSS 3.3 · RxJS · STOMP + SockJS
-**Đóng gói** Docker multi-stage: Maven → JRE alpine, Node → nginx
+**Packaging** Docker multi-stage: Maven → JRE alpine, Node → nginx
 
-## Sự cố thường gặp
+## Troubleshooting
 
-- `Could not resolve placeholder 'jwt.secret'` → chưa có `application.properties` hoặc thiếu `jwt.secret` (≥ 32 ký tự).
-- API gọi `:8001` nhưng app chạy `:8080` → thiếu `server.port=8001`.
-- `blocked by CORS policy` → UI phải mở ở `http://localhost:4200`, đây là origin duy nhất được `SecurityConfig` cho phép.
+- `Could not resolve placeholder 'jwt.secret'` → no `application.properties`, or `jwt.secret` shorter than 32 characters.
+- API calls go to `:8001` but the app starts on `:8080` → `server.port=8001` is missing.
+- `blocked by CORS policy` → open the UI at `http://localhost:4200`; it is the only origin `SecurityConfig` allows.
 
-## Lưu ý
+## Known limitations
 
-- **Docker chưa chạy được như sản phẩm:** nginx không proxy `/api` và CORS chỉ mở `localhost:4200`; cần thêm `location /api` + domain thật.
-- Nhiều service còn hardcode `http://localhost:8001`, redirect OAuth2 hardcode `localhost:4200` → chưa deploy được sang domain khác nếu không sửa.
-- Chưa có test tự động/CI; bốn route admin `knowledge-blocks`, `grades`, `reports`, `notifications` mới là placeholder.
+- **The Docker image does not work as a product:** nginx has no `/api` proxy and CORS only allows `localhost:4200`; it needs `location /api` plus a real domain.
+- Several frontend services hardcode `http://localhost:8001`, and the OAuth2 redirects hardcode `localhost:4200` → cannot be deployed to another domain without edits.
+- No automated tests or CI; four admin routes (`knowledge-blocks`, `grades`, `reports`, `notifications`) are placeholders.
 
-## Tài khoản đầu tiên
+## First account
 
 ```sql
 INSERT INTO roles (name, description) VALUES
-  ('ADMIN','Quản trị'), ('LECTURER','Giảng viên'), ('STUDENT','Sinh viên');
+  ('ADMIN','Administrator'), ('LECTURER','Lecturer'), ('STUDENT','Student');
 ```
 
-Thêm một user trong `users` với mật khẩu BCrypt (`new BCryptPasswordEncoder().encode("Admin@123")`) và `role_id` của `ADMIN`, rồi đăng nhập ở `/login`.
+Then insert a row in `users` with a BCrypt password (`new BCryptPasswordEncoder().encode("Admin@123")`) and the `ADMIN` `role_id`, and sign in at `/login`.
 
 ---
 
 <p align="center">
   <b>Nguyễn Tuấn Hưng</b> · hungnn91296@gmail.com · <a href="https://github.com/hungnguyen67">github.com/hungnguyen67</a><br>
-  <sub>Báo lỗi hoặc đề xuất tính năng tại <a href="https://github.com/hungnguyen67/SmartUni/issues">Issues</a></sub>
+  <sub>Bugs and feature requests → <a href="https://github.com/hungnguyen67/SmartUni/issues">Issues</a></sub>
 </p>
