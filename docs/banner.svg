@@ -1,123 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="SmartUni — University Management System">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#05070F"/>
-      <stop offset="0.55" stop-color="#0A0E24"/>
-      <stop offset="1" stop-color="#130E3A"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#08090C"/>
+      <stop offset="1" stop-color="#0B0E14"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22D3EE"/>
-      <stop offset="0.5" stop-color="#818CF8"/>
-      <stop offset="1" stop-color="#C084FC"/>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#6366F1" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#67E8F9"/>
-    </linearGradient>
-    <radialGradient id="violet" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="cyan" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#06B6D4" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="indigo" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#4F46E5" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
-    </pattern>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <filter id="softer" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="40"/>
-    </filter>
   </defs>
 
   <rect width="1280" height="360" fill="url(#bg)"/>
-  <rect width="1280" height="360" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1279" height="359" fill="none" stroke="#171B22"/>
+  <rect x="0" y="0" width="180" height="2" fill="url(#fade)"/>
 
-  <ellipse cx="1010" cy="40" rx="360" ry="260" fill="url(#violet)"/>
-  <ellipse cx="1180" cy="330" rx="300" ry="220" fill="url(#cyan)"/>
-  <ellipse cx="640" cy="380" rx="420" ry="180" fill="url(#indigo)"/>
+  <text x="88" y="100" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="3.6" fill="#6B7280">UNIVERSITY MANAGEMENT SYSTEM</text>
 
-  <g opacity="0.55" fill="#E2E8F0">
-    <circle cx="612" cy="64" r="1.6"/>
-    <circle cx="668" cy="128" r="1.1"/>
-    <circle cx="726" cy="52" r="1.4"/>
-    <circle cx="700" cy="300" r="1.2"/>
-    <circle cx="126" cy="48" r="1.2"/>
-    <circle cx="352" cy="330" r="1.3"/>
-    <circle cx="470" cy="86" r="1"/>
+  <text x="86" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-2.5" fill="#F5F7FA">Smart<tspan fill="#818CF8">Uni</tspan></text>
+
+  <rect x="88" y="214" width="56" height="2" rx="1" fill="#6366F1"/>
+
+  <text x="88" y="250" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#98A2B3">Programs · Sections · Schedules · Exams · Grades</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#C6CDD9" text-anchor="middle">
+    <rect x="88" y="278" width="92" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.03" stroke="#262B36"/>
+    <text x="134" y="300">ADMIN</text>
+    <rect x="192" y="278" width="122" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.03" stroke="#262B36"/>
+    <text x="253" y="300">LECTURER</text>
+    <rect x="326" y="278" width="112" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.03" stroke="#262B36"/>
+    <text x="382" y="300">STUDENT</text>
   </g>
 
-  <rect x="0" y="0" width="1280" height="3" fill="url(#accent)" opacity="0.9"/>
-  <rect x="0.5" y="0.5" width="1279" height="359" rx="0" fill="none" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="756" y="46" width="444" height="272" rx="16" fill="#0E1116" stroke="#232833"/>
 
-  <text x="86" y="200" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="url(#accent)" opacity="0.32" filter="url(#soft)">SmartUni</text>
-  <text x="86" y="200" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="#F8FAFC">Smart<tspan fill="url(#accent)">Uni</tspan></text>
+    <text x="780" y="80" font-size="13.5" font-weight="600" fill="#E6E9EF">Gradebook</text>
+    <text x="780" y="97" font-size="11" fill="#6B7280">Semester 1 · 2026</text>
 
-  <text x="88" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="4.5" fill="#67E8F9">UNIVERSITY MANAGEMENT SYSTEM</text>
+    <rect x="1112" y="64" width="64" height="20" rx="10" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.35"/>
+    <circle cx="1125" cy="74" r="2.8" fill="#34D399"/>
+    <text x="1133" y="77.5" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#6EE7B7">LIVE</text>
 
-  <rect x="88" y="222" width="76" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="88" y="266" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#B7C3D8">Programs · Sections · Schedules · Exams · Grades</text>
+    <line x1="780" y1="110" x2="1176" y2="110" stroke="#1B2029"/>
 
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2">
-    <rect x="88" y="292" width="104" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14"/>
-    <circle cx="110" cy="310" r="3.5" fill="#F59E0B"/>
-    <text x="126" y="314" fill="#D7E0F0">ADMIN</text>
+    <g font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#5A6270">
+      <text x="780" y="128">COURSE</text>
+      <text x="1022" y="128">CR</text>
+      <text x="1128" y="128">GRADE</text>
+    </g>
+    <line x1="780" y1="138" x2="1176" y2="138" stroke="#1B2029"/>
 
-    <rect x="204" y="292" width="134" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14"/>
-    <circle cx="226" cy="310" r="3.5" fill="#22D3EE"/>
-    <text x="242" y="314" fill="#D7E0F0">LECTURER</text>
-
-    <rect x="350" y="292" width="120" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14"/>
-    <circle cx="372" cy="310" r="3.5" fill="#A78BFA"/>
-    <text x="388" y="314" fill="#D7E0F0">STUDENT</text>
-  </g>
-
-  <g>
-    <rect x="788" y="42" width="418" height="276" rx="22" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.13"/>
-    <rect x="788" y="42" width="418" height="276" rx="22" fill="none" stroke="url(#accent)" stroke-opacity="0.18"/>
-
-    <circle cx="816" cy="72" r="4.5" fill="#F87171" opacity="0.85"/>
-    <circle cx="834" cy="72" r="4.5" fill="#FBBF24" opacity="0.85"/>
-    <circle cx="852" cy="72" r="4.5" fill="#34D399" opacity="0.85"/>
-    <line x1="788" y1="90" x2="1206" y2="90" stroke="#FFFFFF" stroke-opacity="0.09"/>
-
-    <rect x="1124" y="61" width="62" height="22" rx="11" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.45"/>
-    <circle cx="1137" cy="72" r="3" fill="#34D399"/>
-    <text x="1149" y="76" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#6EE7B7">LIVE</text>
-
-    <rect x="804" y="104" width="22" height="22" rx="7" fill="url(#accent)" opacity="0.85"/>
-    <rect x="804" y="136" width="22" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
-    <rect x="804" y="168" width="22" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
-    <rect x="804" y="200" width="22" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
-
-    <g>
-      <rect x="846" y="111" width="150" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.13"/>
-      <rect x="1126" y="106" width="64" height="21" rx="10.5" fill="url(#accent)" fill-opacity="0.22"/>
-      <rect x="846" y="145" width="192" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.10"/>
-      <rect x="1126" y="140" width="64" height="21" rx="10.5" fill="#FFFFFF" fill-opacity="0.07"/>
-      <rect x="846" y="179" width="128" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.10"/>
-      <rect x="1126" y="174" width="64" height="21" rx="10.5" fill="#FFFFFF" fill-opacity="0.07"/>
-      <rect x="846" y="213" width="168" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.10"/>
-      <rect x="1126" y="208" width="64" height="21" rx="10.5" fill="url(#accent)" fill-opacity="0.22"/>
+    <g font-size="13" fill="#D5DAE3">
+      <text x="780" y="162">Data Structures</text>
+      <text x="780" y="198">Operating Systems</text>
+      <text x="780" y="234">Database Systems</text>
+      <text x="780" y="270">Computer Networks</text>
+    </g>
+    <g font-size="12" fill="#8B94A3">
+      <text x="1022" y="162">3</text>
+      <text x="1022" y="198">3</text>
+      <text x="1022" y="234">4</text>
+      <text x="1022" y="270">3</text>
     </g>
 
-    <line x1="804" y1="244" x2="1190" y2="244" stroke="#FFFFFF" stroke-opacity="0.07"/>
-
-    <g fill="url(#bar)">
-      <rect x="826" y="278" width="30" height="22" rx="8" opacity="0.55"/>
-      <rect x="878" y="266" width="30" height="34" rx="8" opacity="0.7"/>
-      <rect x="930" y="272" width="30" height="28" rx="8" opacity="0.6"/>
-      <rect x="982" y="254" width="30" height="46" rx="8" opacity="0.85"/>
-      <rect x="1034" y="262" width="30" height="38" rx="8" opacity="0.75"/>
-      <rect x="1086" y="248" width="30" height="52" rx="8"/>
-      <rect x="1138" y="270" width="30" height="30" rx="8" opacity="0.65"/>
+    <g font-size="11.5" font-weight="600" text-anchor="middle">
+      <rect x="1128" y="147" width="48" height="22" rx="7" fill="#6366F1" fill-opacity="0.16"/>
+      <text x="1152" y="162" fill="#A5B4FC">A</text>
+      <rect x="1128" y="183" width="48" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.05"/>
+      <text x="1152" y="198" fill="#98A2B3">B+</text>
+      <rect x="1128" y="219" width="48" height="22" rx="7" fill="#6366F1" fill-opacity="0.16"/>
+      <text x="1152" y="234" fill="#A5B4FC">A-</text>
+      <rect x="1128" y="255" width="48" height="22" rx="7" fill="#FFFFFF" fill-opacity="0.05"/>
+      <text x="1152" y="270" fill="#98A2B3">B</text>
     </g>
+
+    <g stroke="#1B2029">
+      <line x1="780" y1="174" x2="1176" y2="174"/>
+      <line x1="780" y1="210" x2="1176" y2="210"/>
+      <line x1="780" y1="246" x2="1176" y2="246"/>
+      <line x1="780" y1="284" x2="1176" y2="284"/>
+    </g>
+
+    <text x="780" y="302" font-size="10.5" fill="#6B7280">24 students · 92% attendance</text>
   </g>
 </svg>
