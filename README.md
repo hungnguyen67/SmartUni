@@ -1,178 +1,113 @@
-# SmartUni - Hệ thống Quản lý Đại học Thông minh
+# SmartUni — Hệ thống Quản lý Đại học
 
-## Mô tả Dự án
+Web app quản lý đào tạo: chương trình & môn học, lớp học phần, thời khóa biểu, lịch thi, đăng ký môn, điểm danh và bảng điểm. Backend **Spring Boot 2.7 (Java 17)** + **Angular 15**, dữ liệu **MySQL**, đăng nhập JWT hoặc Google OAuth2, phân quyền `ADMIN` / `LECTURER` / `STUDENT`.
 
-SmartUni là một hệ thống quản lý đại học toàn diện được xây dựng để hỗ trợ các hoạt động đào tạo, quản lý sinh viên, giảng viên và các quy trình học thuật. Dự án bao gồm hai phần chính: backend được phát triển bằng Spring Boot (Java) và frontend sử dụng Angular (TypeScript). Hệ thống cung cấp giao diện web thân thiện cho người dùng và API RESTful mạnh mẽ cho việc tích hợp.
+## Chạy nhanh
 
-### Tính năng Chính
-
-- **Quản trị Tài khoản & Bảo mật đa lớp**: Hệ thống phân quyền chuyên sâu (RBAC) dành cho Admin, Giảng viên và Sinh viên. Đảm bảo an toàn thông tin với cơ chế xác thực JWT kết hợp đăng nhập một chạm qua Google OAuth2.
-- **Quản lý Cấu trúc Đào tạo**: Số hóa toàn diện danh mục Chuyên ngành, Khối kiến thức và Môn học. Hỗ trợ xây dựng Chương trình đào tạo (Curriculum) linh hoạt theo chuẩn tín chỉ hiện đại.
-- **Điều phối Khóa học & Lịch học**: Quản lý mở lớp học phần tự động, sắp xếp lịch giảng dạy và lịch thi, tối ưu hóa quá trình điều phối học thuật.
-- **Cổng Đăng ký & Theo dõi Điểm số**: Cho phép sinh viên đăng ký môn học trực tuyến, theo dõi tiến độ học tập và hiển thị bảng điểm chi tiết theo từng học kỳ.
-- **Giao diện người dùng hiện đại (FlashMessage)**: Thay thế hoàn toàn các hộp thoại thông báo cũ kỹ (alert/confirm) bằng hệ thống thông báo Toast chuyên nghiệp, không gây gián đoạn trải nghiệm (Non-blocking UI).
-- **Kiểm soát tính toàn vẹn dữ liệu**: Ràng buộc chặt chẽ các quy trình nghiệp vụ (ví dụ: chỉ cho phép khóa bảng điểm khi đã nhập đủ 3 đầu điểm CC, GK, CK).
-- **Bảo mật & Phân quyền Coi thi**: Giảng viên chỉ có thể truy cập lịch thi cá nhân và các phòng thi được phân công cụ thể, đảm bảo tính riêng tư và bảo mật dữ liệu thi cử.
-- **Việt hóa Toàn diện**: 100% thông báo lỗi hệ thống và phản hồi từ Server được chuẩn hóa sang Tiếng Việt.
-
-### Kiến trúc Hệ thống
-
-- **Backend (Spring Boot)**: Xử lý logic nghiệp vụ, API REST, bảo mật, và tương tác cơ sở dữ liệu.
-- **Frontend (Angular)**: Giao diện người dùng responsive, sử dụng Tailwind CSS cho styling.
-- **Cơ sở dữ liệu**: MySQL với schema được định nghĩa trong `data.sql`.
-- **Triển khai**: Sử dụng Docker và Docker Compose để container hóa ứng dụng.
-
-### Cập nhật Mới nhất (28/03/2026)
-
-Dự án vừa trải qua đợt nâng cấp lớn về UI/UX và Logic nghiệp vụ:
-1.  **Hệ thống Thông báo mới**: Tích hợp `FlashMessageService` giúp giao diện phản ứng nhanh và tinh tế hơn.
-2.  **Logic Điểm danh thông minh**: Tự động cảnh báo khi giảng viên quên lưu từ khóa hoặc chốt danh sách trống.
-3.  **Bảo vệ dữ liệu Bảng điểm**: Ngăn chặn việc khóa sổ nếu sinh viên còn thiếu đầu điểm, tránh sai sót trong tính toán GPA.
-4.  **Phân quyền Lịch coi thi**: Ẩn hoàn toàn dữ liệu phòng thi của đồng nghiệp, giảng viên chỉ thấy lịch của chính mình.
-5.  **Chuẩn hóa Ngôn ngữ**: Dịch 100% các câu thông báo từ Backend sang Tiếng Việt.
-
-## Công nghệ Sử dụng
-
-- **Backend**:
-  - Java 17+
-  - Spring Boot 3.x
-  - Spring Security (JWT, OAuth2)
-  - Spring Data JPA
-  - MySQL 8.0
-  - Maven
-
-- **Frontend**:
-  - Angular 15+
-  - TypeScript
-  - Tailwind CSS
-  - RxJS
-
-- **DevOps**:
-  - Docker & Docker Compose
-  - GitHub Actions (CI/CD)
-  - Nginx (cho frontend production)
-
-## Yêu cầu Hệ thống
-
-- **Java**: JDK 17 hoặc cao hơn
-- **Node.js**: 18+ (cho Angular)
-- **MySQL**: 8.0+
-- **Docker**: 20.10+
-- **Docker Compose**: 2.0+
-
-## Cài đặt và Chạy Dự án
-
-### 1. Clone Repository
+**Local dev** (cần MySQL 8, JDK 17, Node 18+ và file cấu hình ở mục [Cấu hình](#cấu-hình)):
 
 ```bash
-git clone <your-repository-url>
-cd SmartUni
+cd backend  && mvn spring-boot:run              # API  http://localhost:8001
+cd frontend && npm install && npm start         # UI   http://localhost:4200
 ```
 
-### 2. Cấu hình Cơ sở dữ liệu
+Frontend dev dùng `proxy.conf.json` chuyển `/api/*` sang cổng `8001`.
 
-- Cài đặt MySQL và tạo database `smartuni`.
-- Import schema từ `backend/src/main/resources/data.sql`.
-
-### 3. Chạy Backend
+**Docker** (2 container: backend + nginx phục vụ bản build Angular):
 
 ```bash
-cd backend
-mvn clean install
-mvn spring-boot:run
+docker compose up --build -d                    # UI http://localhost, API http://localhost:8001
 ```
 
-Backend sẽ chạy trên `http://localhost:8001`.
+`docker-compose.yml` không kèm MySQL và chỉ đặt `SPRING_PROFILES_ACTIVE=prod`, nên cần thêm `docker-compose.override.yml` (đã gitignore) để trỏ DB và JWT:
 
-### 4. Chạy Frontend
-
-```bash
-cd frontend
-npm install
-ng serve
+```yaml
+services:
+  backend:
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/smartuni
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: your_password
+      JWT_SECRET: doi-thanh-chuoi-bi-mat-toi-thieu-32-ky-tu
+      JWT_EXPIRATION: 86400000
 ```
 
-Frontend sẽ chạy trên `http://localhost:4200`.
+## Tính năng
 
-### 5. Triển khai với Docker (Khuyến nghị)
+- **ADMIN** — `/dashboard`: người dùng, khoa, ngành, chương trình đào tạo, môn học, học kỳ, lớp hành chính, giảng viên, sinh viên, lớp học phần, thời khóa biểu, lịch thi.
+- **LECTURER** — `/home`: lớp học phần được phân công (điểm danh theo buổi, nhập điểm CC/GK/CK, khóa bảng điểm khi còn thiếu đầu điểm), lớp hành chính, lịch thi của chính mình.
+- **STUDENT** — `/home`: đăng ký môn, thời khóa biểu, chương trình đào tạo, bảng điểm theo học kỳ, lịch thi.
+- Dùng chung: toast `FlashMessage` thay `alert/confirm`, sĩ số lớp cập nhật realtime qua WebSocket STOMP (`/ws` → `/topic/enrollment-updates`), quên/đổi mật khẩu, thông báo lỗi tiếng Việt từ server.
 
-```bash
-docker-compose up --build -d
+## Công nghệ
 
-docker-compose down
-```
-
-- Backend: `http://localhost:8001`
-- Frontend: `http://localhost:4200`
-
-## Cấu trúc Dự án
-
-```
-SmartUni/
-├── backend/                 # Spring Boot application
-│   ├── src/main/java/com/example/demo/
-│   │   ├── config/          # Cấu hình Security, JWT, CORS
-│   │   ├── controller/      # REST Endpoints 
-│   │   ├── dto/             # Data Transfer Objects
-│   │   ├── model/           # JPA Entities & Database Mapping
-│   │   ├── repository/      # Spring Data JPA Repositories
-│   │   └── service/         # Business Logic xử lý nghiệp vụ
-│   ├── src/main/resources/
-│   │   ├── application.properties  # Cấu hình Database & JWT
-│   │   └── data.sql         # Database Schema & Sample Data
-│   ├── Dockerfile           # Docker config cho Backend
-│   └── pom.xml              # Maven dependencies
-├── frontend/                # Angular application
-│   ├── src/app/
-│   │   ├── components/      # Các UI Components chính
-│   │   ├── services/        # Services tương tác với Backend API
-│   │   ├── shared/          # Shared components & Layouts
-│   │   └── app.module.ts    # Module cấu hình chính
-│   ├── Dockerfile           # Docker config cho Frontend
-│   ├── angular.json         # Cấu hình Angular CLI
-│   ├── tailwind.config.js   # Cấu hình Tailwind CSS
-│   └── package.json         # Quản lý dependencies NPM
-├── docker-compose.yml       # Cấu hình chạy Docker (Full Stack)
-├── TEST_REPORT.md           # Báo cáo kết quả kiểm thử
-├── bản kế hoạch.md          # Kế hoạch kiểm thử & Quy trình thực hiện
-└── README.md                # Tài liệu hướng dẫn sử dụng
-```
+| Lớp | Thành phần |
+| :--- | :--- |
+| Backend | Java 17, Spring Boot `2.7.14`, Spring Security (JWT + OAuth2), Spring Data JPA, MySQL 8, Maven |
+| Frontend | Angular `15.2`, TypeScript, Tailwind CSS `3.3`, RxJS, STOMP + SockJS |
+| Triển khai | Docker multi-stage (Maven → JRE alpine; Node → nginx) |
 
 ## Cấu hình
 
-### Backend (application.properties)
+`backend/src/main/resources/application.properties` **không có trong repo** (bị `.gitignore`), phải tự tạo:
+
 ```properties
+server.port=8001
 spring.datasource.url=jdbc:mysql://localhost:3306/smartuni
-spring.datasource.username=your_username
+spring.datasource.username=root
 spring.datasource.password=your_password
-jwt.secret=your_jwt_secret
+spring.jpa.hibernate.ddl-auto=update
+
+jwt.secret=doi-thanh-chuoi-bi-mat-toi-thieu-32-ky-tu
+jwt.expiration=86400000
 ```
 
-### Frontend (environment files)
-- `src/environments/environment.ts` - Cấu hình development
-- `src/environments/environment.prod.ts` - Cấu hình production
+- `server.port=8001` là bắt buộc để khớp proxy và Docker; thiếu nó Spring chạy cổng `8080`.
+- `jwt.secret` phải đủ **32 byte** (HS256); `jwt.expiration` tính bằng mili giây.
+- Tùy chọn: `spring.security.oauth2.client.registration.google.*` cho đăng nhập Google, `spring.mail.*` cho gửi mã quên mật khẩu và email mời tài khoản.
 
-## CI/CD với GitHub Actions
+`data.sql` cũng bị gitignore: schema do Hibernate tạo khi `ddl-auto=update`, nhưng **không có dữ liệu mẫu**. Lần chạy đầu cần tự thêm bảng `roles` (`ADMIN`, `LECTURER`, `STUDENT`) và một user admin trong bảng `users` với mật khẩu BCrypt để đăng nhập.
 
-Dự án sử dụng GitHub Actions để tự động build và push Docker images lên Docker Hub.
+## Cổng & đường dẫn
 
-### Thiết lập Secrets
-Trong repository settings, thêm:
-- `DOCKERHUB_USERNAME`
-- `DOCKERHUB_TOKEN`
+| Thành phần | Địa chỉ |
+| :--- | :--- |
+| Backend API | `http://localhost:8001`, prefix `/api` (`/api/auth/login`, `/api/auth/forgot-password`, `/api/auth/reset-password`) |
+| Frontend dev | `http://localhost:4200` (`/login`, `/home`, `/dashboard`, `/oauth2/redirect`) |
+| Frontend Docker | `http://localhost` (nginx, cổng 80) |
+| WebSocket | `http://localhost:8001/ws` (SockJS + STOMP) |
 
-Workflow sẽ trigger khi push lên branch `main`.
+## Cấu trúc
 
-## Đóng góp
+```text
+SmartUni/
+├── backend/
+│   ├── src/main/java/com/example/demo/
+│   │   ├── config/       # Security, JWT filter, OAuth2 handler, WebSocket, exception handler
+│   │   ├── controller/   # REST endpoints (auth, lớp, lịch, thi, điểm, người dùng…)
+│   │   ├── dto/ model/ repository/ service/
+│   │   └── DemoApplication.java
+│   ├── Dockerfile        # Maven build → JRE alpine
+│   └── pom.xml
+├── frontend/
+│   ├── src/app/components/{admin,user,...}   # trang theo vai trò
+│   ├── src/app/shared/   # layout, flash-message, password-*, mini-calendar
+│   ├── src/app/services/ # gọi API + WebSocket
+│   ├── proxy.conf.json   # /api → localhost:8001
+│   └── Dockerfile        # ng build → nginx
+├── docker-compose.yml    # backend + frontend
+└── README.md
+```
 
-1. Fork repository
-2. Tạo feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Tạo Pull Request
+## Lưu ý đã biết
+
+- Chưa có test tự động (`backend/src/test` và các file `.spec.ts` không tồn tại) và chưa có workflow CI; các mục GitHub Actions / Docker Hub / `TEST_REPORT.md` trong README cũ không có trong repo.
+- `SecurityConfig` (CORS) và `OAuth2AuthenticationSuccessHandler` hardcode `http://localhost:4200`; phải sửa trước khi deploy domain thật.
+- Bốn route admin `knowledge-blocks`, `grades`, `reports`, `notifications` đang trỏ về `DashboardComponent` (chưa có trang riêng).
+- `DatabaseUpgradeService` chạy câu lệnh MySQL đặc thù khi khởi động; trên DB rỗng nó chỉ ghi cảnh báo, không chặn app.
 
 ## Liên hệ
 
 - **Tác giả:** Nguyễn Tuấn Hưng
 - **Email:** hungnn91296@gmail.com
-- **GitHub:** https://github.com/hungnguyen67
+- **GitHub:** [hungnguyen67](https://github.com/hungnguyen67)
