@@ -2,8 +2,6 @@
   <img src="docs/banner.svg" alt="SmartUni — University Management System" width="100%">
 </div>
 
-<h3 align="center">Programs · Course Sections · Schedules · Exams · Grades</h3>
-
 <p align="center">
   <img alt="Java 17" src="https://img.shields.io/badge/Java-17-orange">
   <img alt="Spring Boot 2.7.14" src="https://img.shields.io/badge/Spring%20Boot-2.7.14-6DB33F">
@@ -16,11 +14,9 @@ A university management system for the Vietnamese academic model — catalogue, 
 timetabling, attendance, exam scheduling and grade sheets — with an admin, a lecturer and a student
 side, in one Spring Boot API and one Angular app.
 
-| Role | Landing | Scope |
-| :--- | :--- | :--- |
-| ADMIN | `/dashboard` | Faculties, majors, curriculums, subjects, semesters, administrative classes, lecturers, students, course sections, schedules, exams, users |
-| LECTURER | `/home` | Assigned sections, attendance per session, coursework / midterm / final scores, grade sheet lock, exam slots |
-| STUDENT | `/home` | Course registration and drop, weekly timetable, curriculum, transcript, exam schedule |
+- **ADMIN** · `/dashboard` — faculties, majors, curriculums, subjects, semesters, administrative classes, lecturers, students, course sections, schedules, exams, users
+- **LECTURER** · `/home` — assigned sections, attendance per session, coursework / midterm / final scores, grade-sheet lock, exam slots
+- **STUDENT** · `/home` — course registration and drop, weekly timetable, curriculum, transcript, exam schedule
 
 ## Quick start
 
@@ -38,20 +34,18 @@ credentials, because `SecurityConfig` calls `oauth2Login()` unconditionally and 
 boot without them. The exact template, the Docker demo stack and the three demo accounts are in
 [Setup](docs/setup.md).
 
-## Docs
+## Reference
 
-| Page | What it answers |
-| :--- | :--- |
-| [Setup](docs/setup.md) | Install, config, local run, Docker demo, first login |
-| [HTTP API](docs/api.md) | Auth, all 16 controllers and their routes, `/topic` realtime, what is not enforced |
-| [Architecture](docs/architecture.md) | Seven backend modules, request flow, persistence, Angular layout, infra |
-| [Project structure](docs/project-structure.md) | The monorepo layout and the conventions behind it |
+- [**Setup**](docs/setup.md) — install, config, local run, Docker demo, first login
+- [**HTTP API**](docs/api.md) — auth payloads, all 16 controllers, `/topic` realtime, what is not enforced
+- [**Architecture**](docs/architecture.md) — seven backend modules, request flow, persistence, Angular layout, infra
+- [**Project structure**](docs/project-structure.md) — the monorepo layout and the conventions behind it
 
 ## Stack
 
-**Backend** Java 17 · Spring Boot 2.7.14 · Spring Security (JWT, Google OAuth2) · Spring Data JPA · MySQL 8
-**Frontend** Angular 15.2 · Tailwind CSS 3.3 · RxJS · STOMP + SockJS
-**Packaging** Docker multi-stage: Maven → JRE alpine, Node → nginx
+- **Backend** — Java 17 · Spring Boot 2.7.14 · Spring Security (JWT, Google OAuth2) · Spring Data JPA · MySQL 8
+- **Frontend** — Angular 15.2 · Tailwind CSS 3.3 · RxJS · STOMP + SockJS
+- **Packaging** — Docker multi-stage: Maven → JRE alpine, Node → nginx
 
 ## Known limitations
 
