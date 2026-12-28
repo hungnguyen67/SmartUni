@@ -12,98 +12,40 @@
   <img alt="Docker" src="https://img.shields.io/badge/Docker-compose-2496ED">
 </p>
 
-Course registration, timetabling, attendance and grade sheets for a Vietnamese-style
-university: one Spring Boot API, one Angular app, three roles, demo data included.
+A university management system for the Vietnamese academic model — catalogue, course registration,
+timetabling, attendance, exam scheduling and grade sheets — with an admin, a lecturer and a student
+side, in one Spring Boot API and one Angular app.
+
+| Role | Landing | Scope |
+| :--- | :--- | :--- |
+| ADMIN | `/dashboard` | Faculties, majors, curriculums, subjects, semesters, administrative classes, lecturers, students, course sections, schedules, exams, users |
+| LECTURER | `/home` | Assigned sections, attendance per session, coursework / midterm / final scores, grade sheet lock, exam slots |
+| STUDENT | `/home` | Course registration and drop, weekly timetable, curriculum, transcript, exam schedule |
 
 ## Quick start
 
-Needs **JDK 17 · Maven 3.8+ · Node 18.x · MySQL 8** (there is no `mvnw`, so Maven must be installed).
-
 ```bash
+# needs JDK 17 · Maven 3.8+ · Node 18.x · MySQL 8
 mysql -u root -p -e "CREATE DATABASE smartuni CHARACTER SET utf8mb4"
+# create apps/api/src/main/resources/application.properties first — see Setup
+
+cd apps/api && mvn spring-boot:run        # API  http://localhost:8001
+cd apps/web && npm install && npm start   # UI   http://localhost:4200
 ```
 
-Create the config file — the `resources` directory is not in git, so create it first:
+The properties file must carry a 32+ character `jwt.secret` **and** placeholder Google OAuth2
+credentials, because `SecurityConfig` calls `oauth2Login()` unconditionally and the app will not
+boot without them. The exact template, the Docker demo stack and the three demo accounts are in
+[Setup](docs/setup.md).
 
-```bash
-mkdir -p apps/api/src/main/resources
-```
+## Docs
 
-```properties
-server.port=8001
-spring.datasource.url=jdbc:mysql://localhost:3306/smartuni?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=your_password
-spring.jpa.hibernate.ddl-auto=update
-jwt.secret=a-secret-at-least-32-characters-long
-jwt.expiration=86400000
-# SecurityConfig calls oauth2Login() unconditionally, so placeholder Google
-# credentials are needed to boot even when only password login is used
-spring.security.oauth2.client.registration.google.client-id=demo-client-id
-spring.security.oauth2.client.registration.google.client-secret=demo-client-secret
-```
-
-Then, from the repo root, one process per terminal:
-
-```bash
-# terminal A — API on http://localhost:8001
-cd apps/api && mvn spring-boot:run
-
-# terminal B — UI on http://localhost:4200 (dev server proxies /api to :8001)
-cd apps/web && npm install && npm start
-```
-
-> `application.properties` and `data.sql` are gitignored, so a fresh clone ships with neither
-> config nor data — see [First account](#first-account).
-
-### Docker demo
-
-MySQL, API and UI in three containers; nginx proxies `/api` and `/ws` to the API.
-
-```bash
-docker compose -f infra/docker-compose.yml -f infra/docker-compose.demo.yml up -d --build
-```
-
-The UI is on `:4200`. The database starts empty: Hibernate creates the tables when the API
-boots, and only then can the demo rows be imported (one time, from the repo root):
-
-```bash
-docker compose -f infra/docker-compose.yml -f infra/docker-compose.demo.yml \
-  exec -T db mysql -uroot -psmartuni smartuni < infra/seed/demo-data.sql
-```
-
-Password for all three: `Demo@123`.
-
-| Email | Role | Lands on |
-| :--- | :--- | :--- |
-| `admin@smartuni.edu.vn` | ADMIN | `/dashboard` |
-| `lecturer@smartuni.edu.vn` | LECTURER | `/home/schedule` |
-| `student@smartuni.edu.vn` | STUDENT | `/home/schedule` |
-
-## Three roles
-
-| Role | Screen | Can do |
-| :--- | :--- | :--- |
-| `ADMIN` | `/dashboard` | Users, faculties, majors (`programs`), curriculums (`training-programs`), subjects, semesters, administrative classes, lecturers, students, course sections, schedules, exams |
-| `LECTURER` | `/home` | Take attendance per session, enter coursework/midterm/final scores, lock grade sheets, view assigned classes and exam slots |
-| `STUDENT` | `/home` | Register or drop courses, timetable, curriculum, transcript, exam schedule |
-
-## Highlights
-
-- **Grades close only on complete data** — the sheet refuses to lock while any student is missing coursework, midterm or final.
-- **Live enrollment counts** — when a student registers or drops a course, the lecturer's roster updates over WebSocket `/topic/enrollment-updates`.
-- **No `alert()` anywhere** — every message goes through the `FlashMessage` toast system.
-
-## Repository layout
-
-```
-apps/api    Spring Boot · modules: identity, people, academic, course,
-            attendance, exam, common
-apps/web    Angular · core (guards, services), features (admin, auth, student),
-            shared (UI, flash messages)
-infra       docker-compose (+ demo overlay), nginx, seed SQL
-docs        banner, project structure → see docs/project-structure.md
-```
+| Page | What it answers |
+| :--- | :--- |
+| [Setup](docs/setup.md) | Install, config, local run, Docker demo, first login |
+| [HTTP API](docs/api.md) | Auth, all 16 controllers and their routes, `/topic` realtime, what is not enforced |
+| [Architecture](docs/architecture.md) | Seven backend modules, request flow, persistence, Angular layout, infra |
+| [Project structure](docs/project-structure.md) | The monorepo layout and the conventions behind it |
 
 ## Stack
 
@@ -111,32 +53,13 @@ docs        banner, project structure → see docs/project-structure.md
 **Frontend** Angular 15.2 · Tailwind CSS 3.3 · RxJS · STOMP + SockJS
 **Packaging** Docker multi-stage: Maven → JRE alpine, Node → nginx
 
-## Troubleshooting
-
-- `Could not resolve placeholder 'jwt.secret'` → no `application.properties`, or `jwt.secret` shorter than 32 characters.
-- API calls go to `:8001` but the app starts on `:8080` → `server.port=8001` is missing.
-- `blocked by CORS policy` → open the UI at `http://localhost:4200`; it is the only origin `SecurityConfig` allows.
-- Startup fails with `ClientRegistrationRepository` → the placeholder Google client id/secret are missing from the properties file.
-
 ## Known limitations
 
-- **Docker is demo-grade, not a deployment target.** The base `infra/docker-compose.yml` is api + web only and expects an external MySQL plus `prod` config that is not in the image; only the `-demo` overlay boots from a clean machine, and it publishes a demo root password and JWT secret with no domain or TLS.
-- **No migration history.** The schema comes from `ddl-auto=update` plus a `DatabaseUpgradeService` patch runner — no Flyway or Liquibase, so there is no reproducible upgrade path.
-- **The grade lock trusts its caller.** The three-component check lives in the Angular component, and the API endpoint does not re-validate.
-- **One origin, many hardcoded hosts.** About 30 frontend spots still point at `http://localhost:8001`, and the OAuth2 redirects hardcode `localhost:4200`; behind nginx those should become `/api` and a real host.
-- **No automated tests, no CI.** Four admin routes (`knowledge-blocks`, `grades`, `reports`, `notifications`) render the dashboard placeholder.
-
-## First account
-
-`infra/seed/demo-data.sql` is the ready-made path: three roles plus one account per role.
-To start from hand-written data instead:
-
-```sql
-INSERT INTO roles (name, description) VALUES
-  ('ADMIN','Administrator'), ('LECTURER','Lecturer'), ('STUDENT','Student');
-```
-
-Then insert a row in `users` with a BCrypt password (`new BCryptPasswordEncoder().encode("Admin@123")`) and the `ADMIN` `role_id`, and sign in at `/login`.
+- **Roles are a UI convention.** Only admin user management carries `@PreAuthorize("hasRole('ADMIN')")`; every other route is merely authenticated, and Angular guards keep the roles apart.
+- **The grade lock trusts its caller.** `PUT /api/registrations/lock/{classId}` closes a class without checking scores — the three-component check lives in the Angular component.
+- **No migration history, no tests, no CI.** The schema comes from `ddl-auto=update` plus a patch runner; four admin routes (`knowledge-blocks`, `grades`, `reports`, `notifications`) render the dashboard placeholder.
+- **Docker is demo-grade.** The base compose file is api + web with no database; only the `-demo` overlay boots from a clean machine, and it publishes a demo root password and JWT secret over plain HTTP.
+- **Absolute hosts.** About 30 frontend spots still point at `http://localhost:8001` and the OAuth2 redirects hardcode `localhost:4200`; behind nginx those should become `/api` and a real host.
 
 ---
 
